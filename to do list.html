@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Todo List</title>
+
+<style>
+body{
+    margin: 0;
+    background-image: url(https://images.unsplash.com/photo-1762532985125-89f1f3677c6d);
+    background-size: cover;
+    background-repeat: no-repeat;
+    font-family: 'Times New Roman', Times, serif;
+}
+
+/* TITLE */
+h1{
+    text-align: center;
+    font-size: 3em;
+    background-color: aquamarine;
+    margin: 0;
+    padding: 10px;
+}
+
+/* MAIN LAYOUT */
+.container{
+    display: flex;
+}
+
+/* LEFT SIDE */
+.sidebar{
+    width: 320px;
+    padding: 20px;
+}
+
+/* CARDS */
+.card:hover{
+    background: white;
+    padding: 15px;
+    margin-bottom: 15px;
+    border-radius: 15px;
+    font-size: 30px;
+}
+
+.card h3{
+    color: palevioletred;
+}
+
+.item{
+    font-size: 18px;
+    color: peru;
+}
+
+/* RIGHT SIDE */
+.main{
+    flex: 1;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* PANELS */
+.todo-panel, .notes-panel{
+    background: rgba(255,255,255,0.9);
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+}
+
+/* TODO */
+.task-input{
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.task-input input{
+    flex: 1;
+    padding: 8px;
+}
+
+.task-input button{
+    padding: 8px;
+    cursor: pointer;
+}
+
+ul{
+    list-style: none;
+    padding: 0;
+}
+
+li{
+    background: #f5f5f5;
+    margin-bottom: 10px;
+    padding: 8px;
+    border-radius: 5px;
+}
+
+.delete-btn{
+    float: right;
+    color: red;
+    cursor: pointer;
+}
+
+/* COMPLETE TASK */
+li input[type="checkbox"]:checked + span{
+    text-decoration: line-through;
+    color: gray;
+}
+
+/* NOTES */
+textarea{
+    width: 100%;
+    height: 200px;
+    border: none;
+    outline: none;
+    resize: none;
+    font-size: 16px;
+    line-height: 28px;
+
+    background-image: linear-gradient(to bottom, transparent 27px, #ccc 28px);
+    background-size: 100% 28px;
+}
+</style>
+
+<script>
+function addTask() {
+    let input = document.getElementById("taskInput");
+    let text = input.value.trim();
+
+    if (text === "") return;
+
+    let li = document.createElement("li");
+
+    li.innerHTML = `
+        <input type="checkbox">
+        <span>${text}</span>
+        <span class="delete-btn" onclick="deleteTask(this)">Delete</span>
+    `;
+
+    document.getElementById("taskList").appendChild(li);
+    input.value = "";
+}
+
+function deleteTask(el) {
+    el.parentElement.remove();
+}
+</script>
+
+</head>
+
+<body>
+
+<h1>Todo List</h1>
+
+<div class="container">
+
+    <!-- LEFT SIDE -->
+    <div class="sidebar">
+
+        <div class="card">
+            <h3>Reading</h3>
+            <div class="item">
+                <input type="checkbox"> HTML <br>
+                <input type="checkbox"> CSS <br>
+                <input type="checkbox"> JS<br>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>Coding</h3>
+            <div class="item">
+                <input type="checkbox"> Java <br>
+                <input type="checkbox"> React JS <br>
+                <input type="checkbox"> SQL<br>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>Watching TV</h3>
+            <div class="item">
+                <input type="checkbox"> Movie <br>
+                <input type="checkbox"> Music<br>
+            </div>
+        </div>
+
+        <div class="card">
+            <label>Date:</label><br>
+            <input type="date">
+        </div>
+
+    </div>
+
+    <!-- RIGHT SIDE -->
+    <div class="main">
+
+        <!-- TODO -->
+        <div class="todo-panel">
+            <h2>My Tasks</h2>
+
+            <div class="task-input">
+                <input type="text" id="taskInput" placeholder="Add a task...">
+                <button onclick="addTask()">Add</button>
+            </div>
+
+            <ul id="taskList"></ul>
+        </div>
+
+        <!-- NOTES -->
+        <div class="notes-panel">
+            <h2>Write Notes</h2>
+            <textarea placeholder="Start writing..."></textarea>
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>
